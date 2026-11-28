@@ -23,6 +23,7 @@ class ArticleFactory extends Factory
         $created_at = fake()->dateTimeBetween('-1 year');
 
         return [
+            'user_id' => 1,
             'titre' => $titre,
             'description' => Str::limit($context , 150),
             'context' => $context,

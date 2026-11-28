@@ -106,7 +106,7 @@
         </div>
 
         <div class="qrcode">
-            {!! $art->qrcode !!}
+            {!! QrCode::size(200)->generate('http://192.168.1.15:8000/'. $art->id);!!}
         </div>
     </div>
 

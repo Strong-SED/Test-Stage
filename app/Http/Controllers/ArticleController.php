@@ -107,6 +107,7 @@ class ArticleController extends Controller
             'description' => 'required|string',
             'context' => 'required|string',
             'instruction' => 'required|string',
+            'user_id' => 'required|string',
         ]);
 
         try {
@@ -118,6 +119,7 @@ class ArticleController extends Controller
             $article->description = $request->description;
             $article->context = $request->context;
             $article->instruction = $request->instruction;
+            $article->user_id = $request->user_id;
             $article->save();
 
             return redirect()->back()->with('success', 'Article mis à jour avec succès !');
@@ -147,7 +149,7 @@ class ArticleController extends Controller
     public function PDFView(Article $art){
         // Recherche d'article de par son id
         $art = Article::findOrFail($art->id);
-        $uniqid = "http://127.0.0.1:8000/". $art->id;
+        $uniqid = 'http://192.168.1.15:8000/'. $art->id;
         $key = "shazam";
         $signature = $this->sign($uniqid , $key);
         $qr_content = json_encode(['id' => $uniqid, 'signature' => $signature]);
@@ -161,6 +163,10 @@ class ArticleController extends Controller
     public function scanner(){
         return view("article.qrscanner");
     }
+
+
+
+
 }
 
 

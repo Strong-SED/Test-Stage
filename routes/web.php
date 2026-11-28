@@ -24,12 +24,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // 🔹 Routes CRUD pour les articles
     Route::controller(ArticleController::class)->group(function () {
-        Route::get('/', 'index')->name('Index');
+        // Route::get('/', 'index')->name('Index');
         Route::get('/{art}', 'show')->name('show');
         Route::post('/createArt', 'store')->name('store');
         Route::put('/modifyArt/{art}', 'upgrade')->name('upgrade');
         Route::delete('/destroyArticle/{art}', 'destroy')->name('destroy');
     });
+
+    Route::get('/Index', [ArticleController::class, 'index'])->name('Index');
 
     // 🔹 Routes pour la gestion des articles
     Route::prefix('article')->controller(ArticleController::class)->group(function () {
